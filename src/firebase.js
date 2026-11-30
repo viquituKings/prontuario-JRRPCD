@@ -920,8 +920,8 @@ export async function salvarArquivoMorto(registroData, usuario = null) {
     await registrarAuditoria({
       acao: isNovo ? 'ARQUIVO_MORTO_CADASTRO' : 'ARQUIVO_MORTO_EDICAO',
       detalhes: isNovo
-        ? `Registro manual criado no Arquivo Morto para "${nomeFinal}" (DN: ${dnFinal || 'Não informada'}), Tipo(s): [${servTxt}], Data de Saída: ${dataSaidaFinal}, Pasta: ${pastaFinal || 'Não informada'}. Observações: ${obsFinal || 'Nenhuma observação informada'}.`
-        : `Registro no Arquivo Morto de "${nomeFinal}" (DN: ${dnFinal || 'Não informada'}) foi atualizado. Tipo(s): [${servTxt}], Data de Saída: ${dataSaidaFinal}, Pasta: ${pastaFinal || 'Não informada'}. Observações: ${obsFinal || 'Nenhuma observação informada'}.`,
+        ? `Registro manual criado no Arquivo Morto para "${nomeFinal}" (DN: ${dnFinal || 'Não informada'}), Tipo(s): [${servTxt}], Data de Saída: ${dataSaidaFinal || 'Não informada'}, Pasta: ${pastaFinal || 'Não informada'}. Observações: ${obsFinal || 'Nenhuma observação informada'}.`
+        : `Registro no Arquivo Morto de "${nomeFinal}" (DN: ${dnFinal || 'Não informada'}) foi atualizado. Tipo(s): [${servTxt}], Data de Saída: ${dataSaidaFinal || 'Não informada'}, Pasta: ${pastaFinal || 'Não informada'}. Observações: ${obsFinal || 'Nenhuma observação informada'}.`,
       pacienteId: id,
       pacienteNome: nomeFinal,
       usuario,

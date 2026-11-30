@@ -125,7 +125,7 @@ function parseArquivoMortoCsv(text) {
     const nome = (cols[idxNome] || '').trim().toUpperCase();
     const dn = idxDn >= 0 ? normalizarDataCsv(cols[idxDn]) : '';
     const dataSaidaRaw = idxSaida >= 0 ? normalizarDataCsv(cols[idxSaida]) : '';
-    const dataSaida = dataSaidaRaw || getHojeBR();
+    const dataSaida = dataSaidaRaw;
     const pasta = idxPasta >= 0 ? (cols[idxPasta] || '').trim().toUpperCase() : '';
     const servRaw = idxServ >= 0 ? (cols[idxServ] || '').trim() : '';
     const servicos = servRaw
@@ -289,7 +289,7 @@ export default function ArquivoMortoModal({
     setEditingItem(null);
     setNome('');
     setDn('');
-    setDataSaida(getHojeBR());
+    setDataSaida('');
     setPasta('');
     setServicosSelecionados([]);
     setObservacoes('');
@@ -329,8 +329,8 @@ export default function ArquivoMortoModal({
       alert('Informe o nome do paciente.');
       return;
     }
-    if (!dataSaida.trim() || dataSaida.trim().length < 10) {
-      alert('Informe uma data de saída válida (DD/MM/AAAA).');
+    if (dataSaida.trim() && dataSaida.trim().length < 10) {
+      alert('Se informar a data de saída, utilize o formato DD/MM/AAAA.');
       return;
     }
 
@@ -736,11 +736,10 @@ export default function ArquivoMortoModal({
 
               <div>
                 <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">
-                  Data de Saída *
+                  Data de Saída
                 </label>
                 <input
                   type="text"
-                  required
                   value={dataSaida}
                   onChange={(e) => setDataSaida(formatarMascaraData(e.target.value))}
                   placeholder="DD/MM/AAAA"
